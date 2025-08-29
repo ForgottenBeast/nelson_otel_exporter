@@ -9,6 +9,7 @@ metrics:
       - rule3
       - rule4
       - rule7
+      - rule8
 logs:
   - query_string: sum by (instance)(count_over_time({unit="alloy.service"}[30m]))
     evaluation_window_seconds: 86400

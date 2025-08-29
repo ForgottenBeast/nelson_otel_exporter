@@ -5,3 +5,4 @@ from .rule4 import rule as rule4
 from .rule5 import rule as rule5
 from .rule6 import rule as rule6
 from .rule7 import rule as rule7
+from .rule8 import rule as rule8
