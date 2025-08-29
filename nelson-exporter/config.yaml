@@ -1,0 +1,8 @@
+metric:
+  - query_string: "xmrig_hashrate0"
+    evaluation_window_seconds: 3600
+    rules: #leave empty to create series for every rule
+      - rule1
+      - rule2
+  - query_string: "xmrig_hashrate0"
+    evalation_window_seconds: 3600
