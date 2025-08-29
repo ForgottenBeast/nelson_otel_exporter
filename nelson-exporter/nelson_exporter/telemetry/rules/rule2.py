@@ -1,5 +1,7 @@
 import numpy as np
 from opentelemetry.metrics import Observation
+from logging import getLogger
+logger = getLogger(__name__)
 
 def rule(data, metric_name):
     attributes = {"metric":metric_name}
@@ -23,6 +25,7 @@ def rule(data, metric_name):
             if v > mean:
                 total_above += 1
                 if total_above >= 9:
+                    logger.info(f"rule2 violation observed on {metric_name}, {total_above} values above the mean ({mean})", extra = {"mean": mean, "total_above": total_above, "metric": metric_name})
                     return Observation(1, attributes = attributes)
             elif v < mean:
                 total_above = 0
@@ -36,6 +39,7 @@ def rule(data, metric_name):
             if v < mean:
                 total_below += 1
                 if total_below >= 9:
+                    logger.info(f"rule2 violation observed on {metric_name}, {total_below} values below the mean ({mean})", extra = {"mean": mean, "total_below": total_below, "metric":metric_name})
                     return Observation(-1, attributes = attributes | {"status":"below the mean"})
             elif v > mean:
                 total_below = 0

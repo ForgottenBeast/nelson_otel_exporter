@@ -36,5 +36,11 @@ def configure_rules(config, prometheus_server, loki_server):
     meter.create_observable_gauge(
             name = "nelson_exporter_rule2",
             callbacks = [partial(observe, rule_name = "rule2", rule_func = rule2, session = session, config = config, prometheus_server = prometheus_server, loki_server = loki_server)],
-            description = "rule2 violations, 1 is above the mean, 2 is below",
+            description = "rule2 violations, 1 is above the mean, -1 is below",
+    )
+
+    meter.create_observable_gauge(
+            name = "nelson_exporter_rule3",
+            callbacks = [partial(observe, rule_name = "rule3", rule_func = rule3, session = session, config = config, prometheus_server = prometheus_server, loki_server = loki_server)],
+            description = "rule3 violations, 1 is upward trend, 2 is downward trend",
     )
