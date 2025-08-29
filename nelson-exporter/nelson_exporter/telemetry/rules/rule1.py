@@ -1,16 +1,16 @@
-from opentelemetry.metrics import Observation, get_meter, CallbackOptions
-from nelson_exporter.telemetry.utils import get_data, check_appropriate
+import numpy as np
+from opentelemetry.metrics import Observation
 
-def rule1(options: CallbackOptions, session,config, prometheus_server, loki_server):
-    result = []
-    for metric in config["metrics"]:
-        if check_appropriate("rule1", metric):
-            get_data(prometheus_server,session, metric["query_string"], metric["evaluation_window_seconds"], metric["step"])
+def rule1(data, metric_name):
+    attributes = {"metric":metric_name}
+    values = np.array([int(v) for _, v in data])
+    mean = np.mean(values)
+    stddev = np.std(values, ddof=1)
 
-    for log in config["logs"]:
-        if check_appropriate("rule1", log):
-            get_data(loki_server,session, log["query_string"], log["evaluation_window_seconds"], query_type = "loki")
+    max_val = mean + 3 * stddev
+    min_val = mean - 3 * stddev
 
-    return [Observation(0)]
+    if any( v > max_val or v < min_val for v in values):
+        return Observation(1, attributes = attributes)
 
-
+    return Observation(0, attributes = attributes)

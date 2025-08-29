@@ -1,11 +1,26 @@
 import requests
-import time
 from logging import getLogger
 from functools import partial
 from .rules import rule1
+from opentelemetry.metrics import  get_meter
+from .utils import check_appropriate, get_data
+from opentelemetry.metrics import CallbackOptions
 
 service_name = "nelson-exporter"
 logger = getLogger(__name__)
+
+def observe(options: CallbackOptions,rule_name, rule_func, session,config, prometheus_server, loki_server):
+    result = []
+    for metric in config["metrics"]:
+        if check_appropriate(rule_name, metric):
+            result.append(rule_func(get_data(prometheus_server,session, metric["query_string"], metric["evaluation_window_seconds"], metric["step"]), metric["name"]))
+
+    for log in config["logs"]:
+        if check_appropriate(rule_name, log):
+            result.append(rule_func(get_data(loki_server,session, log["query_string"], log["evaluation_window_seconds"], query_type = "loki"), log["name"]))
+
+    return result
+
 
 def configure_rules(config, prometheus_server, loki_server):
     session = requests.Session()
@@ -14,6 +29,6 @@ def configure_rules(config, prometheus_server, loki_server):
 
     meter.create_observable_gauge(
             name = "nelson_exporter_rule1",
-            callbacks = [partial(rule1, session = session, config = config, prometheus_server = prometheus_server, loki_server = loki_server)],
+            callbacks = [partial(observe, rule_name = "rule1", rule_func = rule1, session = session, config = config, prometheus_server = prometheus_server, loki_server = loki_server)],
             description = "rule1 violations",
     )
