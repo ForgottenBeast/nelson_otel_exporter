@@ -3,7 +3,7 @@ from opentelemetry.metrics import Observation
 
 def rule1(data, metric_name):
     attributes = {"metric":metric_name}
-    values = np.array([int(v) for _, v in data])
+    values = np.array([float(v) for _, v in data])
     mean = np.mean(values)
     stddev = np.std(values, ddof=1)
 
