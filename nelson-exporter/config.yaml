@@ -1,5 +1,6 @@
 metrics:
   - query_string: "xmrig_hashrate0"
+    name: "hashrate0"
     evaluation_window_seconds: 10
     step: 1s
     rules: #leave empty to create series for every rule
@@ -8,3 +9,4 @@ metrics:
 logs:
   - query_string: sum by (instance)(count_over_time({unit="alloy.service"}[5m]))
     evaluation_window_seconds: 86400
+    name: "alloy_logs"
