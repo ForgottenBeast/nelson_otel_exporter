@@ -5,9 +5,10 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "prometheus-client>=0.21.1",
     "observlib",
     "opentelemetry-api>=1.36.0",
+    "pyyaml>=6.0.2",
+    "requests>=2.32.5",
 ]
 
 [project.scripts]
