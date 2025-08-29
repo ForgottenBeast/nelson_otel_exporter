@@ -6,10 +6,12 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "prometheus-client>=0.21.1",
+    "observlib",
+    "opentelemetry-api>=1.36.0",
 ]
 
 [project.scripts]
 nelson-exporter = "nelson_exporter:__main__.run"
 
 [tool.uv.sources]
-observlib = { git = "https://github.com/ForgottenBeast/observlib.git", subdirectory = "lib" }
+observlib = { git = "https://github.com/ForgottenBeast/observlib.git", subdirectory = "observlib" }
