@@ -1,7 +1,7 @@
 import requests
 from logging import getLogger
 from functools import partial
-from .rules import rule1, rule2, rule3, rule4
+from .rules import rule1, rule2, rule3, rule4, rule5
 from opentelemetry.metrics import  get_meter
 from .utils import check_appropriate, get_data
 from opentelemetry.metrics import CallbackOptions
@@ -49,4 +49,9 @@ def configure_rules(config, prometheus_server, loki_server):
             name = "nelson_exporter_rule4",
             callbacks = [partial(observe, rule_name = "rule4", rule_func = rule4, session = session, config = config, prometheus_server = prometheus_server, loki_server = loki_server)],
             description = "rule4 violations, alternating directions",
+    )
+    meter.create_observable_gauge(
+            name = "nelson_exporter_rule5",
+            callbacks = [partial(observe, rule_name = "rule5", rule_func = rule5, session = session, config = config, prometheus_server = prometheus_server, loki_server = loki_server)],
+            description = "rule5 violations, two points or beyond 2stddev, 1 is above, -1 is below",
     )
