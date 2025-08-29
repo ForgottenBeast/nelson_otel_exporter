@@ -64,6 +64,6 @@ def run():
 
     with open(args.config) as fh:
         config = yaml.safe_load(fh.read())
-        configure_rules(config)
+        configure_rules(config, args.prometheus, args.loki)
     while True:
         time.sleep(1)
