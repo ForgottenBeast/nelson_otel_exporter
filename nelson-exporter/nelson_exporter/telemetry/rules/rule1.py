@@ -1,7 +1,7 @@
 import numpy as np
 from opentelemetry.metrics import Observation
 
-def rule1(data, metric_name):
+def rule(data, metric_name):
     attributes = {"metric":metric_name}
     values = np.array([float(v) for _, v in data])
     mean = np.mean(values)

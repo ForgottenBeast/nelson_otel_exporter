@@ -1,7 +1,7 @@
 import requests
 from logging import getLogger
 from functools import partial
-from .rules import rule1, rule2
+from .rules import rule1, rule2, rule3
 from opentelemetry.metrics import  get_meter
 from .utils import check_appropriate, get_data
 from opentelemetry.metrics import CallbackOptions

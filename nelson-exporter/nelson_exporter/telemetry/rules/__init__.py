@@ -1,2 +1,3 @@
-from .rule1 import rule1 as rule1
-from .rule2 import rule2 as rule2
+from .rule1 import rule as rule1
+from .rule2 import rule as rule2
+from .rule3 import rule as rule3
