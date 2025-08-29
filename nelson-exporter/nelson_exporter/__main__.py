@@ -5,6 +5,7 @@ from .telemetry import configure_rules
 import argparse
 import yaml
 
+
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -41,11 +42,10 @@ def run():
 
     args = parser.parse_args()
 
-
     attrs = {}
     sample_rate = 5
     if args.debug:
-        attrs = {"environment":"dev"}
+        attrs = {"environment": "dev"}
         sample_rate = 100
 
     pyroscope_server = None
@@ -53,13 +53,13 @@ def run():
         pyroscope_server = os.environ.get("PYROSCOPE_DEV_SERVER")
     else:
         pyroscope_server = os.environ.get("PYROSCOPE_SERVER")
-        
+
     configure_telemetry(
         "nelson_rules_exporter",
         os.environ["OTEL_SERVER"],
         pyroscope_server,
         sample_rate,
-        resource_attrs = attrs,
+        resource_attrs=attrs,
     )
 
     with open(args.config) as fh:
